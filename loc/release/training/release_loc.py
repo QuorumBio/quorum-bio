@@ -71,8 +71,9 @@ fs = P["final_split"]; spp = P["signal_peptide_positive"]
 onnx_txt = (f"ONNX files (`onnx/model.onnx` fp32 {onnx_res['files_mb']['fp32']} MB, `onnx/model_quantized.onnx` int8 {onnx_res['files_mb']['int8']} MB) take `input_ids` and `attention_mask` and return `loc_logits` (10, apply sigmoid) and `sp_logit` (apply sigmoid). Checked against PyTorch on {onnx_res['sequences_checked']} test sequences up to 500 residues: max absolute probability difference {onnx_res['max_abs_probability_diff_vs_torch']['fp32']:.1e} (fp32) and {onnx_res['max_abs_probability_diff_vs_torch']['int8']:.3f} (int8); decisions agree with PyTorch on {100*onnx_res['decision_agreement_vs_torch']['fp32']:.1f}% (fp32) and {100*onnx_res['decision_agreement_vs_torch']['int8']:.1f}% (int8) of class decisions. The int8 file is smaller and faster but not identical, and its accuracy was only checked on this small sample, not the full test set." if onnx_res["status"] == "ok" else "An ONNX export was attempted and failed, so no ONNX files are included in this version.")
 card = f"""---
 license: apache-2.0
-library_name: transformers
-base_model: {BASE}
+base_model: {BASE.replace('facebook/', 'biohub/')}
+base_model_relation: finetune
+pipeline_tag: text-classification
 tags: [biology, protein, subcellular-localization, signal-peptide, esm2, uniprot]
 ---
 # Protein subcellular localization and signal peptide prediction (ESM-2 150M)

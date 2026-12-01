@@ -1,7 +1,8 @@
 ---
 license: apache-2.0
-library_name: transformers
-base_model: facebook/esm2_t30_150M_UR50D
+base_model: biohub/esm2_t30_150M_UR50D
+base_model_relation: finetune
+pipeline_tag: text-classification
 tags: [biology, bioinformatics, protein, protein-language-model, subcellular-localization, signal-peptide, esm2, uniprot, onnx]
 datasets: [quorumbio/swissprot-subcellular-localization-signal-peptide]
 model-index:

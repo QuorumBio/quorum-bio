@@ -35,8 +35,9 @@ onnx_txt = (f"ONNX files (`onnx/model.onnx` with its weights in `onnx/model.onnx
             f"decisions agree with PyTorch on {100 * O['decision_agreement_vs_torch']['fp32']:.1f}% (fp32) and {100 * O['decision_agreement_vs_torch']['int8']:.1f}% (int8) of class decisions. The int8 file was only checked on this small sample, not the full test set.") if O.get("status") == "ok" else "ONNX export failed for this model, so only PyTorch weights are provided."
 card = f"""---
 license: apache-2.0
-library_name: transformers
-base_model: {R['base']}
+base_model: {R['base'].replace('facebook/', 'biohub/')}
+base_model_relation: finetune
+pipeline_tag: text-classification
 tags: [biology, bioinformatics, protein, protein-language-model, subcellular-localization, signal-peptide, esm2, uniprot, onnx]
 datasets: [{DS}]
 model-index:
