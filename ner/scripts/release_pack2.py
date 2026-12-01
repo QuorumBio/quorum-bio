@@ -163,11 +163,11 @@ Model weights: Apache-2.0. Base model: MIT (see `NOTICE`). Training data: (1) Bi
 """
 CITATION_MD = r'''
 ## Citation
-If you use this model in published work, please cite it:
+If you use this model in published work, please cite it. Author: Misha Golubev ([ORCID 0009-0008-8339-248X](https://orcid.org/0009-0008-8339-248X)), Quorum Bio.
 
 ```bibtex
 @misc{quorumbio2026ner_chemdis,
-  author       = {{Quorum Bio}},
+  author       = {Golubev, Misha},
   title        = {Biomedical NER: Chemical and Disease (BiomedBERT-base)},
   year         = {2026},
   publisher    = {Hugging Face},

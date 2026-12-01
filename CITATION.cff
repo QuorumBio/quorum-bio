@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below. Each model and the dataset on Hugging Face has its own BibTeX entry in its card."
+type: software
+title: "Quorum Bio: small open models and a homology-partitioned dataset for biomedical text and protein annotation"
+authors:
+  - family-names: Golubev
+    given-names: Misha
+    orcid: "https://orcid.org/0009-0008-8339-248X"
+    affiliation: Quorum Bio
+repository-code: "https://github.com/QuorumBio/quorum-bio"
+url: "https://huggingface.co/quorumbio"
+license: Apache-2.0
+date-released: "2026-11-17"
+keywords:
+  - bioinformatics
+  - biomedical-ner
+  - protein-language-model
+  - subcellular-localization
+  - signal-peptide
+  - esm2
+  - hugging-face

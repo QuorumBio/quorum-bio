@@ -135,11 +135,11 @@ UniProtKB/Swiss-Prot reviewed entries (CC BY 4.0), retrieved 2026-11-17. Kept pr
 `SHA256SUMS` lists checksums for every file.
 
 ## Citation
-If you use this model in published work, please cite it:
+If you use this model in published work, please cite it. Author: Misha Golubev ([ORCID 0009-0008-8339-248X](https://orcid.org/0009-0008-8339-248X)), Quorum Bio.
 
 ```bibtex
 @misc{quorumbio2026loc_esm2_150m,
-  author       = {{Quorum Bio}},
+  author       = {Golubev, Misha},
   title        = {Protein subcellular localization and signal peptide prediction (ESM-2 150M)},
   year         = {2026},
   publisher    = {Hugging Face},

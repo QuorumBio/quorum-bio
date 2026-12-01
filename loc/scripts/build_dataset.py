@@ -125,11 +125,11 @@ The split itself may be cited as this dataset (quorumbio/swissprot-subcellular-l
 card = card.replace("The split itself may be cited as this dataset (quorumbio/swissprot-subcellular-localization-signal-peptide).", "The split itself: see Citation below.")
 CITATION_MD = r'''
 ## Citation
-If you use this dataset in published work, please cite it:
+If you use this dataset in published work, please cite it. Author: Misha Golubev ([ORCID 0009-0008-8339-248X](https://orcid.org/0009-0008-8339-248X)), Quorum Bio.
 
 ```bibtex
 @misc{quorumbio2026swissprot_loc_split,
-  author       = {{Quorum Bio}},
+  author       = {Golubev, Misha},
   title        = {Swiss-Prot subcellular localization and signal peptide (homology-partitioned split)},
   year         = {2026},
   publisher    = {Hugging Face},

@@ -182,11 +182,11 @@ Model weights: Apache-2.0. Distilled from our Apache-2.0 full model, which is fi
 """
 CITATION_MD = r'''
 ## Citation
-If you use this model in published work, please cite it:
+If you use this model in published work, please cite it. Author: Misha Golubev ([ORCID 0009-0008-8339-248X](https://orcid.org/0009-0008-8339-248X)), Quorum Bio.
 
 ```bibtex
 @misc{quorumbio2026ner_6types_small,
-  author       = {{Quorum Bio}},
+  author       = {Golubev, Misha},
   title        = {Biomedical NER, small: Gene, Chemical, Disease, Species, Variant, Cell line (6 layers)},
   year         = {2026},
   publisher    = {Hugging Face},

@@ -87,11 +87,11 @@ The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nu
 The split itself: see Citation below.
 
 ## Citation
-If you use this dataset in published work, please cite it:
+If you use this dataset in published work, please cite it. Author: Misha Golubev ([ORCID 0009-0008-8339-248X](https://orcid.org/0009-0008-8339-248X)), Quorum Bio.
 
 ```bibtex
 @misc{quorumbio2026swissprot_loc_split,
-  author       = {{Quorum Bio}},
+  author       = {Golubev, Misha},
   title        = {Swiss-Prot subcellular localization and signal peptide (homology-partitioned split)},
   year         = {2026},
   publisher    = {Hugging Face},

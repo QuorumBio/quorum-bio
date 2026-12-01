@@ -1,6 +1,6 @@
 # Small open models and a homology-partitioned dataset for biomedical text and protein annotation
 
-Quorum Bio, technical report, draft of 2026-11-22.
+Misha Golubev ([ORCID 0009-0008-8339-248X](https://orcid.org/0009-0008-8339-248X)), Quorum Bio. Technical report, draft of 2026-11-22.
 Code: https://github.com/QuorumBio/quorum-bio. Models and data: https://huggingface.co/quorumbio.
 
 ## Abstract
@@ -221,7 +221,7 @@ All steps run on one RTX 3060 (12 GB) under Windows with PyTorch 2.14 / CUDA 13.
 MMseqs2 on Windows: the `easy-*` workflows segfaulted for us. Use `createdb`/`cluster`/`createtsv`/`search`/`convertalis` instead.
 
 ## AI use
-Data processing, model training, evaluation and the first draft of this report were carried out by an AI agent (Claude, Anthropic) working in Claude Code on the lab founder's computer. The founder set up the environment, approved all compute, made release decisions and reviewed the results. All numbers come from the scripts and result files in the repository.
+Data processing, model training, evaluation and the first draft of this report were carried out by an AI agent (Claude, Anthropic) working in Claude Code on the author's computer. The author set up the environment, approved all compute, made release decisions and reviewed the results. All numbers come from the scripts and result files in the repository.
 
 ## References
 - Doğan RI, Leaman R, Lu Z. NCBI disease corpus: a resource for disease name recognition and concept normalization. J Biomed Inform 47:1-10 (2014).

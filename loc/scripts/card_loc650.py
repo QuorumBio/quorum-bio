@@ -145,11 +145,11 @@ The 150M model's best selection score was {best150['select']:.4f}. `training/` h
 """
 CITATION_MD = r'''
 ## Citation
-If you use this model in published work, please cite it:
+If you use this model in published work, please cite it. Author: Misha Golubev ([ORCID 0009-0008-8339-248X](https://orcid.org/0009-0008-8339-248X)), Quorum Bio.
 
 ```bibtex
 @misc{quorumbio2026loc_esm2_650m,
-  author       = {{Quorum Bio}},
+  author       = {Golubev, Misha},
   title        = {Protein subcellular localization and signal peptide prediction (ESM-2 650M)},
   year         = {2026},
   publisher    = {Hugging Face},

@@ -24,5 +24,8 @@ All of the above: [collection](https://huggingface.co/collections/quorumbio/quor
 
 `COMPANY_STATE.md` is the running log (hypotheses, dataset licenses, evals, costs). `DAILY.md` is the daily routine.
 
+## Citing
+Each model and the dataset has a BibTeX entry in its Hugging Face card ("Citation" section); please also cite the upstream work listed there. For this code, use GitHub's "Cite this repository" button (from `CITATION.cff`). Author: Misha Golubev ([ORCID 0009-0008-8339-248X](https://orcid.org/0009-0008-8339-248X)), Quorum Bio.
+
 ## License
 Apache-2.0 (see `LICENSE` and `NOTICE`). Training data licenses are recorded in `COMPANY_STATE.md` and the model card.

@@ -37,11 +37,11 @@ def section(repo, key, title, kind, refs):
              "citing that model as well is welcome." if key.endswith("_small") else "")
     return f"""
 ## Citation
-If you use this {kind} in published work, please cite it:
+If you use this {kind} in published work, please cite it. Author: Misha Golubev ([ORCID 0009-0008-8339-248X](https://orcid.org/0009-0008-8339-248X)), Quorum Bio.
 
 ```bibtex
 @misc{{{key},
-  author       = {{{{Quorum Bio}}}},
+  author       = {{Golubev, Misha}},
   title        = {{{title}}},
   year         = {{2026}},
   publisher    = {{Hugging Face}},
