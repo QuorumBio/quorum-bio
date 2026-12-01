@@ -171,6 +171,7 @@ If you use this model in published work, please cite it. Author: Misha Golubev (
   title        = {Biomedical NER: Chemical and Disease (BiomedBERT-base)},
   year         = {2026},
   publisher    = {Hugging Face},
+  doi          = {10.57967/hf/12058},
   howpublished = {\url{https://huggingface.co/quorumbio/biomedical-ner-chemical-disease}},
   note         = {Technical report: \url{https://github.com/QuorumBio/quorum-bio/blob/main/docs/report.md}}
 }

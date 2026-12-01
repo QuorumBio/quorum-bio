@@ -206,6 +206,7 @@ If you use this model in published work, please cite it. Author: Misha Golubev (
   title        = {Protein subcellular localization and signal peptide prediction (ESM-2 150M)},
   year         = {2026},
   publisher    = {Hugging Face},
+  doi          = {10.57967/hf/12059},
   howpublished = {\url{https://huggingface.co/quorumbio/esm2-protein-subcellular-localization-signal-peptide}},
   note         = {Technical report: \url{https://github.com/QuorumBio/quorum-bio/blob/main/docs/report.md}}
 }

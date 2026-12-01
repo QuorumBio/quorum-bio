@@ -19,3 +19,10 @@ keywords:
   - signal-peptide
   - esm2
   - hugging-face
+identifiers:
+  - type: doi
+    value: "10.57967/hf/12058"
+    description: "quorumbio/biomedical-ner-chemical-disease on Hugging Face"
+  - type: doi
+    value: "10.57967/hf/12059"
+    description: "quorumbio/esm2-protein-subcellular-localization-signal-peptide on Hugging Face"
