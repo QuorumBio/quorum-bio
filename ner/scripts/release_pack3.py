@@ -185,6 +185,29 @@ Model weights: Apache-2.0. Base model: MIT (see `NOTICE`). Training data: NLM-Ge
 ## Files
 `SHA256SUMS` lists checksums for every file in this repo.
 """
+CITATION_MD = r'''
+## Citation
+If you use this model in published work, please cite it:
+
+```bibtex
+@misc{quorumbio2026ner_6types,
+  author       = {{Quorum Bio}},
+  title        = {Biomedical NER: Gene, Chemical, Disease, Species, Variant, Cell line (BiomedBERT-base)},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/quorumbio/biomedical-ner-gene-chemical-disease-species}},
+  note         = {Technical report: \url{https://github.com/QuorumBio/quorum-bio/blob/main/docs/report.md}}
+}
+```
+
+Please also cite the work it builds on:
+- Gu Y, et al. Domain-specific language model pretraining for biomedical natural language processing. ACM Trans Comput Healthcare 3(1):2 (2021).
+- Li J, et al. BioCreative V CDR task corpus: a resource for chemical disease relation extraction. Database baw068 (2016).
+- Doğan RI, Leaman R, Lu Z. NCBI disease corpus: a resource for disease name recognition and concept normalization. J Biomed Inform 47:1-10 (2014).
+- Islamaj R, et al. NLM-Gene, a richly annotated gold standard dataset for gene entities that addresses ambiguity and multi-species gene recognition. J Biomed Inform 118:103779 (2021).
+- Luo L, et al. BioRED: a rich biomedical relation extraction dataset. Brief Bioinform 23(5):bbac282 (2022).
+'''  # added by docs/add_citations.py
+card = card.rstrip("\n") + "\n" + CITATION_MD
 (rel / "README.md").write_text(card, encoding="utf-8")
 lines = [hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.relative_to(rel).as_posix() for p in sorted(rel.rglob("*")) if p.is_file() and p.name != "SHA256SUMS" and "__pycache__" not in p.parts]
 (rel / "SHA256SUMS").write_text("\n".join(lines) + "\n"); print("PACK3_DONE", len(lines), "files")

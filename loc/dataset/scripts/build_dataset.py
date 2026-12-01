@@ -122,6 +122,27 @@ The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nu
 
 The split itself may be cited as this dataset (quorumbio/swissprot-subcellular-localization-signal-peptide).
 """
+card = card.replace("The split itself may be cited as this dataset (quorumbio/swissprot-subcellular-localization-signal-peptide).", "The split itself: see Citation below.")
+CITATION_MD = r'''
+## Citation
+If you use this dataset in published work, please cite it:
+
+```bibtex
+@misc{quorumbio2026swissprot_loc_split,
+  author       = {{Quorum Bio}},
+  title        = {Swiss-Prot subcellular localization and signal peptide (homology-partitioned split)},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/datasets/quorumbio/swissprot-subcellular-localization-signal-peptide}},
+  note         = {Technical report: \url{https://github.com/QuorumBio/quorum-bio/blob/main/docs/report.md}}
+}
+```
+
+Please also cite the work it builds on:
+- The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nucleic Acids Res 53(D1):D609-D617 (2025).
+- Steinegger M, Söding J. MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. Nat Biotechnol 35:1026-1028 (2017).
+'''  # added by docs/add_citations.py
+card = card.rstrip("\n") + "\n" + CITATION_MD
 (out / "README.md").write_text(card, encoding="utf-8")
 lines = [hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.relative_to(out).as_posix() for p in sorted(out.rglob("*")) if p.is_file() and p.name != "SHA256SUMS"]
 (out / "SHA256SUMS").write_text("\n".join(lines) + "\n")

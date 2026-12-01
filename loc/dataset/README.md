@@ -84,4 +84,22 @@ Data from UniProtKB/Swiss-Prot, (c) the UniProt Consortium, licensed under [CC B
 
 The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nucleic Acids Research 53(D1):D609-D617 (2025).
 
-The split itself may be cited as this dataset (quorumbio/swissprot-subcellular-localization-signal-peptide).
+The split itself: see Citation below.
+
+## Citation
+If you use this dataset in published work, please cite it:
+
+```bibtex
+@misc{quorumbio2026swissprot_loc_split,
+  author       = {{Quorum Bio}},
+  title        = {Swiss-Prot subcellular localization and signal peptide (homology-partitioned split)},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/datasets/quorumbio/swissprot-subcellular-localization-signal-peptide}},
+  note         = {Technical report: \url{https://github.com/QuorumBio/quorum-bio/blob/main/docs/report.md}}
+}
+```
+
+Please also cite the work it builds on:
+- The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nucleic Acids Res 53(D1):D609-D617 (2025).
+- Steinegger M, Söding J. MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. Nat Biotechnol 35:1026-1028 (2017).

@@ -196,6 +196,27 @@ UniProtKB/Swiss-Prot reviewed entries (CC BY 4.0), retrieved 2026-11-17. Kept pr
 ## Files
 `SHA256SUMS` lists checksums for every file.
 """
+CITATION_MD = r'''
+## Citation
+If you use this model in published work, please cite it:
+
+```bibtex
+@misc{quorumbio2026loc_esm2_150m,
+  author       = {{Quorum Bio}},
+  title        = {Protein subcellular localization and signal peptide prediction (ESM-2 150M)},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/quorumbio/esm2-protein-subcellular-localization-signal-peptide}},
+  note         = {Technical report: \url{https://github.com/QuorumBio/quorum-bio/blob/main/docs/report.md}}
+}
+```
+
+Please also cite the work it builds on:
+- Lin Z, et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. Science 379:1123-1130 (2023).
+- The UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. Nucleic Acids Res 53(D1):D609-D617 (2025).
+- Steinegger M, Söding J. MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. Nat Biotechnol 35:1026-1028 (2017).
+'''  # added by docs/add_citations.py
+card = card.rstrip("\n") + "\n" + CITATION_MD
 (rel / "README.md").write_text(card)
 lines = [hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.relative_to(rel).as_posix() for p in sorted(rel.rglob("*")) if p.is_file() and p.name != "SHA256SUMS"]
 (rel / "SHA256SUMS").write_text("\n".join(lines) + "\n"); print("LOC_PACK_DONE", len(lines))

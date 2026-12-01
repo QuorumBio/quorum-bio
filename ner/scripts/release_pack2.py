@@ -161,6 +161,27 @@ Model weights: Apache-2.0. Base model: MIT (see `NOTICE`). Training data: (1) Bi
 ## Files
 `SHA256SUMS` lists checksums for every file in this repo.
 """
+CITATION_MD = r'''
+## Citation
+If you use this model in published work, please cite it:
+
+```bibtex
+@misc{quorumbio2026ner_chemdis,
+  author       = {{Quorum Bio}},
+  title        = {Biomedical NER: Chemical and Disease (BiomedBERT-base)},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/quorumbio/biomedical-ner-chemical-disease}},
+  note         = {Technical report: \url{https://github.com/QuorumBio/quorum-bio/blob/main/docs/report.md}}
+}
+```
+
+Please also cite the work it builds on:
+- Gu Y, et al. Domain-specific language model pretraining for biomedical natural language processing. ACM Trans Comput Healthcare 3(1):2 (2021).
+- Li J, et al. BioCreative V CDR task corpus: a resource for chemical disease relation extraction. Database baw068 (2016).
+- Doğan RI, Leaman R, Lu Z. NCBI disease corpus: a resource for disease name recognition and concept normalization. J Biomed Inform 47:1-10 (2014).
+'''  # added by docs/add_citations.py
+card = card.rstrip("\n") + "\n" + CITATION_MD
 (rel / "README.md").write_text(card)
 lines = []
 for p in sorted(rel.rglob("*")):
