@@ -8,7 +8,7 @@ Last updated: 2026-11-22
 - Installed: transformers, datasets, accelerate, evaluate, seqeval, onnx, onnxruntime, optimum, huggingface_hub, gradio, scikit-learn.
 - Run jobs by writing a .bat in this folder and double-clicking it in File Explorer (computer use is click-only there). Logs go to logs\.
 - Cloud workspace cannot reach huggingface.co (allowlist). The PC can. All HF uploads run from the PC.
-- Cloud workspace GitHub proxy acts as the owner's personal account (mishalide). Never push from the cloud workspace. Push from the PC with the QuorumBio token.
+- Cloud workspace GitHub proxy acts as the owner's personal account (mishalide). Never push from the cloud workspace. Push from the PC with the QuorumBio token. Since 2026-12-01 commits are authored as Misha Golubev under mishalide (collaborator, write access), so they count on Mischa's profile; commits before that are authored "Quorum Bio".
 - 2026-11-18 evening: session ran as Claude Code directly on the Windows PC (Git Bash + venv). From there HF API, GitHub and the GPU are reachable directly, so no .bat double-click is needed. Gotcha: a bare `cat > file` with no heredoc waits on stdin and hangs the shell.
 - Credentials are NOT in this repo. Kept in the cloud workspace CREDENTIALS.md and the user's password manager. HF_TOKEN must be set in the PC environment for uploads.
 
