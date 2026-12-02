@@ -43,7 +43,7 @@ The larger version of [quorumbio/esm2-protein-subcellular-localization-signal-pe
 
 **Short version.** Compared with the 150M model on the same test proteins, location macro AUROC is +0.010 [+0.001, +0.019] higher (95% interval from a paired cluster bootstrap), larger than the 150M's seed-to-seed SD of 0.001. Location macro AP (+0.020 [-0.008, +0.052]), rare-class AP (+0.033 [-0.048, +0.128]) and macro F1 (-0.001 [-0.043, +0.042]) are not clearly different. Signal peptide prediction is not better: AUROC -0.002 [-0.008, +0.003], MCC -0.007 [-0.019, +0.004]. Golgi, lysosome/vacuole and peroxisome remain weak (AP under 0.5).
 
-**Which one to use.** For most uses, the 150M model: it has about 4x fewer parameters, a browser demo, and was checked over 3 seeds. This 650M model is a single training run (seed 13). Use it if you want the somewhat better location ranking and can afford the size.
+**Which one to use.** For most uses, the 150M model: it has about 4x fewer parameters, a browser demo, and was checked over 3 seeds. The released 650M checkpoint is one training run (seed 13); a second run (seed 1) is reported under Seed variation. Use it if you want the somewhat better location ranking and can afford the size.
 
 ## Use
 ```python
@@ -89,7 +89,7 @@ We bootstrapped both models' test predictions together: 1475 MMseqs2 test cluste
 | Signal peptide AUROC | -0.002 | -0.008 to +0.003 | 28% |
 | Signal peptide MCC | -0.007 | -0.019 to +0.004 | 11% |
 
-An interval that includes 0 means this test set cannot tell the two models apart on that metric. These intervals cover test-set sampling only. The 150M seed spread (3 seeds, reported on its card) is a rough guide to training randomness; this 650M model has one seed, so a difference smaller than that spread may not hold up for another run.
+An interval that includes 0 means this test set cannot tell the two models apart on that metric. These intervals cover test-set sampling only. The 150M seed spread (3 seeds, reported on its card) is a rough guide to training randomness; for the 650M, compare the two seeds under Seed variation below.
 
 ### Test-set uncertainty (650M alone)
 | Metric | Point | 95% interval |
@@ -102,6 +102,26 @@ An interval that includes 0 means this test set cannot tell the two models apart
 | Signal peptide MCC | 0.946 | 0.923 to 0.966 |
 
 All classes: `bootstrap_ci.json`; script: `training/bootstrap_loc.py`. These numbers are not directly comparable to published tools such as SignalP or DeepLoc, which use different datasets, splits and label definitions. We have not run those tools on this test set.
+
+### Seed variation
+Before training it (2026-11-23), we fixed a second 650M run: seed 1, identical recipe, reported next to the released seed 13 whatever the outcome, with the released checkpoint unchanged even if seed 1 scored higher. As before, its epoch and thresholds were chosen on validation (best: epoch 1, selection score 0.9572) and its test set was scored once. Training was paused once for about 16 hours during epoch 1 (PC asleep from 2026-11-30 23:04 to 2026-12-01 15:27), then continued in the same process with no restart; the elapsed-time fields (minutes, train_minutes) include that pause, so compute time was about 7.0 hours.
+
+| Metric (test) | Seed 13 (released) | Seed 1 | 150M, 3 seeds: mean ± SD | 150M range |
+|---|---|---|---|---|
+| Location macro AUROC | 0.935 | 0.936 | 0.927 ± 0.001 | 0.926 to 0.927 |
+| Location macro AP | 0.694 | 0.684 | 0.667 ± 0.008 | 0.658 to 0.674 |
+| Location macro F1 | 0.655 | 0.651 | 0.645 ± 0.009 | 0.635 to 0.650 |
+| Mean AP, Golgi / Lysosome / Peroxisome | 0.418 | 0.394 | 0.363 ± 0.020 | 0.345 to 0.384 |
+| AP, Golgi apparatus | 0.375 | 0.403 | 0.375 ± 0.011 | 0.362 to 0.383 |
+| AP, Lysosome/Vacuole | 0.434 | 0.345 | 0.356 ± 0.010 | 0.349 to 0.367 |
+| AP, Peroxisome | 0.446 | 0.434 | 0.356 ± 0.054 | 0.298 to 0.405 |
+| F1, Golgi apparatus | 0.366 | 0.392 | 0.376 ± 0.030 | 0.342 to 0.400 |
+| F1, Lysosome/Vacuole | 0.500 | 0.310 | 0.354 ± 0.010 | 0.343 to 0.361 |
+| F1, Peroxisome | 0.383 | 0.473 | 0.337 ± 0.139 | 0.178 to 0.432 |
+| Signal peptide AUROC | 0.992 | 0.995 | 0.993 ± 0.001 | 0.992 to 0.994 |
+| Signal peptide MCC | 0.946 | 0.961 | 0.956 ± 0.000 | 0.956 to 0.956 |
+
+Both 650M runs are above every 150M run on location macro AUROC (0.935 and 0.936, against 0.926 to 0.927), so the ranking gain is not just the luck of one seed. Two seeds is still a small sample. Location macro AP and mean rare-class AP (Golgi, Lysosome/Vacuole, Peroxisome) are also above the 150M range for both seeds, but the test-set intervals above include 0 for these, so we do not claim a gain there. Signal peptide MCC is below the 150M range for seed 13 and above it for seed 1: no consistent difference. Rare-class F1 depends on a threshold picked on few validation positives and moves a lot between seeds; AP is steadier. Per-run values: `train_results_650m.json` (seed 13) and `train_results_650m_seed1.json` (seed 1).
 
 ## Data
 Identical to the 150M model: UniProtKB/Swiss-Prot reviewed entries (CC BY 4.0), retrieved 2026-11-17, with locations backed by experimental evidence mapped to 10 classes, and a signal peptide label from UniProt SIGNAL features (often predicted rather than experimental; see the [150M card](https://huggingface.co/quorumbio/esm2-protein-subcellular-localization-signal-peptide) for the evidence breakdown). Split by MMseqs2 clustering at 30% identity with leakage filtering. The exact split is the dataset [quorumbio/swissprot-subcellular-localization-signal-peptide](https://huggingface.co/datasets/quorumbio/swissprot-subcellular-localization-signal-peptide).
@@ -120,7 +140,7 @@ What differs, and why: full fine-tuning of 650M parameters does not fit in the 1
 The 150M model's best selection score was 0.9478. `training/` has the scripts and `provenance.json`.
 
 ## Limitations
-- One training seed. The 150M model's per-class rare F1 varied a lot across seeds, so expect the same here.
+- Only two training seeds for the 650M (released: seed 13); see Seed variation. Rare-class F1 varies a lot between seeds.
 - Still weak on Golgi, lysosome/vacuole and peroxisome; check their AP above before relying on them.
 - Labels come from curated annotations, which are incomplete and sometimes inconsistent; only 10 coarse locations; isoform-specific locations are merged; no signal peptide cleavage site.
 - Mostly well-studied proteins, so expect lower accuracy on proteins unlike Swiss-Prot.

@@ -14,6 +14,54 @@ assert best["select"] > best150["select"], "650M is not better than 150M on vali
 pk = [k for k in B if k.startswith("paired_difference_vs_")]; PD = B[pk[0]] if pk else None
 f3 = lambda x: f"{x:.3f}"
 SEED150 = json.load(open(root / "release" / "seed_results.json"))
+
+# Pre-registered second 650M seed (2026-11-23): reported next to the released seed 13 once rel/train_results_650m_seed1.json exists.
+S1P = rel / "train_results_650m_seed1.json"; S1 = json.load(open(S1P)) if S1P.exists() else None
+RARE = ("Golgi apparatus", "Lysosome/Vacuole", "Peroxisome")
+def summ(t):
+    pc = t["per_class"]; sp_ = t["signal_peptide"]
+    d = {"macro_auroc": t["macro_auroc_loc"], "macro_ap": sum(v["avg_precision"] for v in pc.values()) / len(pc), "macro_f1": t["macro_f1_loc"],
+         "rare_ap": sum(pc[c]["avg_precision"] for c in RARE) / len(RARE), "sp_auroc": sp_["auroc"], "sp_mcc": sp_["mcc_at_dev_threshold"]}
+    d.update({f"ap {c}": pc[c]["avg_precision"] for c in RARE}); d.update({f"f1 {c}": pc[c]["f1_at_dev_threshold"] for c in RARE}); return d
+def seed_section():
+    if not S1: return ""
+    import statistics as st
+    n = len(SEED150["seeds"]); pca, pcf = SEED150["per_class_ap"], SEED150["per_class_f1"]
+    s150 = {"macro_auroc": SEED150["macro_auroc_loc"]["values"], "macro_f1": SEED150["macro_f1_loc"]["values"], "sp_auroc": SEED150["sp_auroc"]["values"], "sp_mcc": SEED150["sp_mcc"]["values"],
+            "macro_ap": [sum(pca[c]["values"][i] for c in pca) / len(pca) for i in range(n)], "rare_ap": [sum(pca[c]["values"][i] for c in RARE) / len(RARE) for i in range(n)]}
+    s150.update({f"ap {c}": pca[c]["values"] for c in RARE}); s150.update({f"f1 {c}": pcf[c]["values"] for c in RARE})
+    a, b = summ(T), summ(S1["test"]); s1a = S1["args"]
+    KEYS = ("base", "epochs", "bs", "accum", "lr", "freeze_layers", "pool", "loss", "pw_clip")
+    assert {k: s1a[k] for k in KEYS} == {k: A[k] for k in KEYS}, "seed-1 recipe differs from the released run"
+    lab = [("macro_auroc", "Location macro AUROC"), ("macro_ap", "Location macro AP"), ("macro_f1", "Location macro F1"), ("rare_ap", "Mean AP, Golgi / Lysosome / Peroxisome")]
+    lab += [(f"ap {c}", f"AP, {c}") for c in RARE] + [(f"f1 {c}", f"F1, {c}") for c in RARE] + [("sp_auroc", "Signal peptide AUROC"), ("sp_mcc", "Signal peptide MCC")]
+    rows_ = "\n".join(f"| {nm} | {a[k]:.3f} | {b[k]:.3f} | {st.mean(s150[k]):.3f} ± {st.stdev(s150[k]):.3f} | {min(s150[k]):.3f} to {max(s150[k]):.3f} |" for k, nm in lab)
+    lo, hi = min(s150["macro_auroc"]), max(s150["macro_auroc"]); x, y = a["macro_auroc"], b["macro_auroc"]
+    if min(x, y) > hi: verdict = f"Both 650M runs are above every 150M run on location macro AUROC ({x:.3f} and {y:.3f}, against {lo:.3f} to {hi:.3f}), so the ranking gain is not just the luck of one seed. Two seeds is still a small sample."
+    elif y <= hi: verdict = f"Seed {s1a['seed']} does not reproduce the location AUROC gain: {y:.3f}, inside or below the 150M range ({lo:.3f} to {hi:.3f}), against {x:.3f} for the released seed {A['seed']}. Part of the gain reported above may be the luck of one seed."
+    else: verdict = f"Location macro AUROC: seed {A['seed']} {x:.3f}, seed {s1a['seed']} {y:.3f}; 150M seeds {lo:.3f} to {hi:.3f}."
+    nm_ = dict(lab); up = [k for k in ("macro_ap", "rare_ap") if min(a[k], b[k]) > max(s150[k])]
+    if up: verdict += " " + " and ".join(nm_[k] for k in up).replace(" and Mean AP, Golgi / Lysosome / Peroxisome", " and mean rare-class AP (Golgi, Lysosome/Vacuole, Peroxisome)").replace("Mean AP, Golgi / Lysosome / Peroxisome", "Mean rare-class AP (Golgi, Lysosome/Vacuole, Peroxisome)") + (" are" if len(up) > 1 else " is") + " also above the 150M range for both seeds, but the test-set intervals above include 0 for " + ("these" if len(up) > 1 else "it") + ", so we do not claim a gain there."
+    sp_side = [("above" if v > max(s150["sp_mcc"]) else "below" if v < min(s150["sp_mcc"]) else "inside") for v in (a["sp_mcc"], b["sp_mcc"])]
+    if sp_side[0] != sp_side[1]: verdict += f" Signal peptide MCC is {sp_side[0]} the 150M range for seed {A['seed']} and {sp_side[1]} it for seed {s1a['seed']}: no consistent difference."
+    hb = max(S1["val_history"], key=lambda m: m["select"]); note = (" " + S1["note"]) if S1.get("note") else ""
+    return f"""
+
+### Seed variation
+Before training it (2026-11-23), we fixed a second 650M run: seed {s1a['seed']}, identical recipe, reported next to the released seed {A['seed']} whatever the outcome, with the released checkpoint unchanged even if seed {s1a['seed']} scored higher. As before, its epoch and thresholds were chosen on validation (best: epoch {hb['epoch']}, selection score {hb['select']:.4f}) and its test set was scored once.{note}
+
+| Metric (test) | Seed {A['seed']} (released) | Seed {s1a['seed']} | 150M, 3 seeds: mean ± SD | 150M range |
+|---|---|---|---|---|
+{rows_}
+
+{verdict} Rare-class F1 depends on a threshold picked on few validation positives and moves a lot between seeds; AP is steadier. Per-run values: `train_results_650m.json` (seed {A['seed']}) and `train_results_650m_seed1.json` (seed {s1a['seed']})."""
+SEED_SEC = seed_section()
+ONE_RUN = (f"This 650M model is a single training run (seed {A['seed']})." if not S1 else
+           f"The released 650M checkpoint is one training run (seed {A['seed']}); a second run (seed {S1['args']['seed']}) is reported under Seed variation.")
+SPREAD = ("this 650M model has one seed, so a difference smaller than that spread may not hold up for another run." if not S1 else
+          "for the 650M, compare the two seeds under Seed variation below.")
+LIM_SEED = ("- One training seed. The 150M model's per-class rare F1 varied a lot across seeds, so expect the same here." if not S1 else
+            f"- Only two training seeds for the 650M (released: seed {A['seed']}); see Seed variation. Rare-class F1 varies a lot between seeds.")
 def iv(k): v = PD[k]; return f"{v['point']:+.3f} [{v['lo']:+.3f}, {v['hi']:+.3f}]"
 better = [k for k in PD if PD[k]["lo"] > 0]; worse = [k for k in PD if PD[k]["hi"] < 0]
 short = (f"Compared with the 150M model on the same test proteins, location macro AUROC is {iv('macro_auroc')} higher (95% interval from a paired cluster bootstrap), "
@@ -78,7 +126,7 @@ The larger version of [{SMALL}](https://huggingface.co/{SMALL}): same data, same
 
 **Short version.** {short}
 
-**Which one to use.** For most uses, the 150M model: it has about 4x fewer parameters, a browser demo, and was checked over 3 seeds. This 650M model is a single training run (seed {A['seed']}). Use it if you want the somewhat better location ranking and can afford the size.
+**Which one to use.** For most uses, the 150M model: it has about 4x fewer parameters, a browser demo, and was checked over 3 seeds. {ONE_RUN} Use it if you want the somewhat better location ranking and can afford the size.
 
 ## Use
 ```python
@@ -110,14 +158,14 @@ We bootstrapped both models' test predictions together: {B['n_clusters']} MMseqs
 |---|---|---|---|
 {pd_rows}
 
-An interval that includes 0 means this test set cannot tell the two models apart on that metric. These intervals cover test-set sampling only. The 150M seed spread (3 seeds, reported on its card) is a rough guide to training randomness; this 650M model has one seed, so a difference smaller than that spread may not hold up for another run.
+An interval that includes 0 means this test set cannot tell the two models apart on that metric. These intervals cover test-set sampling only. The 150M seed spread (3 seeds, reported on its card) is a rough guide to training randomness; {SPREAD}
 
 ### Test-set uncertainty (650M alone)
 | Metric | Point | 95% interval |
 |---|---|---|
 {ci_rows}
 
-All classes: `bootstrap_ci.json`; script: `training/bootstrap_loc.py`. These numbers are not directly comparable to published tools such as SignalP or DeepLoc, which use different datasets, splits and label definitions. We have not run those tools on this test set.
+All classes: `bootstrap_ci.json`; script: `training/bootstrap_loc.py`. These numbers are not directly comparable to published tools such as SignalP or DeepLoc, which use different datasets, splits and label definitions. We have not run those tools on this test set.{SEED_SEC}
 
 ## Data
 Identical to the 150M model: UniProtKB/Swiss-Prot reviewed entries (CC BY 4.0), retrieved 2026-11-17, with locations backed by experimental evidence mapped to 10 classes, and a signal peptide label from UniProt SIGNAL features (often predicted rather than experimental; see the [150M card](https://huggingface.co/{SMALL}) for the evidence breakdown). Split by MMseqs2 clustering at 30% identity with leakage filtering. The exact split is the dataset [{DS}](https://huggingface.co/datasets/{DS}).
@@ -134,7 +182,7 @@ What differs, and why: full fine-tuning of 650M parameters does not fit in the 1
 The 150M model's best selection score was {best150['select']:.4f}. `training/` has the scripts and `provenance.json`.
 
 ## Limitations
-- One training seed. The 150M model's per-class rare F1 varied a lot across seeds, so expect the same here.
+{LIM_SEED}
 - Still weak on Golgi, lysosome/vacuole and peroxisome; check their AP above before relying on them.
 - Labels come from curated annotations, which are incomplete and sometimes inconsistent; only 10 coarse locations; isoform-specific locations are merged; no signal peptide cleavage site.
 - Mostly well-studied proteins, so expect lower accuracy on proteins unlike Swiss-Prot.
@@ -164,12 +212,12 @@ Please also cite the work it builds on:
 - Steinegger M, Söding J. MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. Nat Biotechnol 35:1026-1028 (2017).
 '''  # added by docs/add_citations.py
 card = card.rstrip("\n") + "\n" + CITATION_MD
-(rel / "README.md").write_text(card, encoding="utf-8")
+(rel / "README.md").write_text(card, encoding="utf-8", newline="\n")
 files = sorted(p.relative_to(rel).as_posix() for p in rel.rglob("*") if p.is_file() and p.name != "SHA256SUMS" and "__pycache__" not in p.parts)
 def sha(p):
     h = hashlib.sha256()
     with open(p, "rb") as fh:
         for b in iter(lambda: fh.read(1 << 24), b""): h.update(b)
     return h.hexdigest()
-(rel / "SHA256SUMS").write_text("".join(f"{sha(rel / f)}  {f}\n" for f in files))
+(rel / "SHA256SUMS").write_text("".join(f"{sha(rel / f)}  {f}\n" for f in files), newline="\n")
 print("CARD650_DONE", len(files), "files")

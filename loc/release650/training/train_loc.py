@@ -16,7 +16,8 @@ ap.add_argument("--pool", choices=["mean", "attn"], default="mean", help="locati
 ap.add_argument("--no_test", action="store_true", help="screening: do not score the test set")
 ap.add_argument("--accum", type=int, default=1, help="gradient accumulation steps (effective batch = bs * accum)")
 ap.add_argument("--freeze_layers", type=int, default=0, help="freeze embeddings + the bottom N encoder layers")
-ap.add_argument("--resume", action="store_true", help="resume from <out>/ckpt.pt (saved after every epoch)")
+ap.add_argument("--resume", action="store_true", help="resume from <out>/ckpt.pt (saved after every epoch and every --ckpt_minutes inside an epoch)")
+ap.add_argument("--ckpt_minutes", type=float, default=0, help="also checkpoint inside an epoch every N minutes (0 = only at epoch ends)")
 ap.add_argument("--mem_fraction", type=float, default=0.0, help="cap this process's GPU memory (fails with OOM instead of spilling into system RAM on Windows)")
 a = ap.parse_args()
 if a.mem_fraction: torch.cuda.set_per_process_memory_fraction(a.mem_fraction)
@@ -88,30 +89,43 @@ def ys(data): return np.array([[c in x["locations"] for c in CLASSES] for x in d
 def score(data, P, S): 
     Y, YS = ys(data); au = auroc(Y, P); sp_auc = float(roc_auc_score(YS, S)) if 0 < YS.sum() < len(YS) else float("nan")
     return au, sp_auc
-best, best_state, hist = -1, None, []; t0 = time.time(); net.train(); start_ep = 0
+best, best_state, hist = -1, None, []; t0 = time.time(); net.train(); start_ep = 0; resume_mid = None
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True); CK = out / "ckpt.pt"
+def save_ck(epoch_done, mid=None):
+    """Atomic: write ckpt.tmp, then replace ckpt.pt, so a crash during the write keeps the previous checkpoint.
+    mid = (epoch index, last finished batch k, this epoch's batch order, loss so far) for a save inside an epoch; saved only right after an optimizer step."""
+    tmp = out / "ckpt.tmp"
+    torch.save({"net": net.state_dict(), "opt": opt.state_dict(), "sch": sch.state_dict(), "best": best, "best_state": best_state, "hist": hist, "epoch": epoch_done, "mid": mid,
+                "elapsed": time.time() - t0, "py_rng": random.getstate(), "np_rng": np.random.get_state(), "torch_rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state_all()}, tmp)
+    tmp.replace(CK)
 if a.resume and CK.exists():
     ck = torch.load(CK, map_location="cpu", weights_only=False)
     net.load_state_dict(ck["net"]); opt.load_state_dict(ck["opt"]); sch.load_state_dict(ck["sch"]); best, best_state, hist, start_ep = ck["best"], ck["best_state"], ck["hist"], ck["epoch"]
-    random.setstate(ck["py_rng"]); np.random.set_state(ck["np_rng"]); torch.set_rng_state(ck["torch_rng"]); t0 -= hist[-1]["minutes"] * 60 if hist else 0
-    print("RESUMED after epoch", start_ep, flush=True)
+    random.setstate(ck["py_rng"]); np.random.set_state(ck["np_rng"]); torch.set_rng_state(ck["torch_rng"])
+    if "cuda_rng" in ck: torch.cuda.set_rng_state_all(ck["cuda_rng"])
+    t0 = time.time() - (ck["elapsed"] if "elapsed" in ck else (hist[-1]["minutes"] * 60 if hist else 0)); resume_mid = ck.get("mid")
+    print("RESUMED after epoch", start_ep, "" if resume_mid is None else f"+ batch {resume_mid[1] + 1} of {len(resume_mid[2])} in epoch {resume_mid[0] + 1}", flush=True)
+last_save = time.time()
 for ep in range(start_ep, a.epochs):
-    tot = 0; chunks = order(tr, True)
-    for k, ch in enumerate(chunks):
+    if resume_mid is not None and resume_mid[0] == ep: _, k0, chunks, tot = resume_mid; k0 += 1; resume_mid = None  # continue the interrupted epoch with its own batch order
+    else: tot = 0; chunks = order(tr, True); k0 = 0
+    for k in range(k0, len(chunks)):
+        ch = chunks[k]
         ids, mask, y, s = batch([tr[i] for i in ch])
         with torch.autocast("cuda", dtype=torch.bfloat16): lg, sg = net(ids, mask)
         loss = bl(lg.float(), y) + bs_(sg.float(), s)
         (loss / a.accum).backward(); tot += loss.item()
         if (k + 1) % a.accum == 0 or k + 1 == len(chunks):
             torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sch.step(); opt.zero_grad()
+            if a.ckpt_minutes and k + 1 < len(chunks) and time.time() - last_save > a.ckpt_minutes * 60:
+                save_ck(ep, (ep, k, chunks, tot)); last_save = time.time(); print(f"CHECKPOINT epoch {ep + 1} batch {k + 1}/{len(chunks)} ({(time.time() - t0) / 60:.0f} min)", flush=True)
     P, S = predict(dv); au, sp_auc = score(dv, P, S); sel = float(np.nanmean([np.mean(list(au.values())), sp_auc]))
     dmap, drap, _ = dev_ap(P)
     m = {"epoch": ep + 1, "train_loss": tot, "dev_macro_auroc_loc": float(np.mean(list(au.values()))), "dev_sp_auroc": sp_auc, "dev_macro_ap_loc": dmap, "dev_rare_ap": drap, "select": sel, "minutes": (time.time() - t0) / 60}
     hist.append(m); print(json.dumps(m), flush=True)
     if sel > best: best = sel; best_state = {k: v.detach().cpu().clone() for k, v in net.state_dict().items()}
     if a.epochs > 1 and ep + 1 < a.epochs:
-        torch.save({"net": net.state_dict(), "opt": opt.state_dict(), "sch": sch.state_dict(), "best": best, "best_state": best_state, "hist": hist, "epoch": ep + 1,
-                    "py_rng": random.getstate(), "np_rng": np.random.get_state(), "torch_rng": torch.get_rng_state()}, CK); print("CHECKPOINT epoch", ep + 1, flush=True)
+        save_ck(ep + 1); last_save = time.time(); print("CHECKPOINT epoch", ep + 1, flush=True)
 net.load_state_dict(best_state); CK.unlink(missing_ok=True)
 Pd, Sd = predict(dv); Yd, YSd = ys(dv)
 thr = []

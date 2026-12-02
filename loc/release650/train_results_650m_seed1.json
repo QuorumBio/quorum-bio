@@ -1,0 +1,157 @@
+{
+  "base": "facebook/esm2_t33_650M_UR50D",
+  "args": {
+    "base": "facebook/esm2_t33_650M_UR50D",
+    "out": "loc/models/run650_s1",
+    "epochs": 3,
+    "bs": 2,
+    "lr": 5e-05,
+    "seed": 1,
+    "smoke": false,
+    "pw_clip": 10.0,
+    "loss": "bce",
+    "gamma": 2.0,
+    "pool": "mean",
+    "no_test": false,
+    "accum": 4,
+    "freeze_layers": 16,
+    "resume": true,
+    "ckpt_minutes": 30.0,
+    "mem_fraction": 0.92
+  },
+  "val_history": [
+    {
+      "epoch": 1,
+      "train_loss": 8661.071498036385,
+      "dev_macro_auroc_loc": 0.9183868919170468,
+      "dev_sp_auroc": 0.9959791656220228,
+      "dev_macro_ap_loc": 0.6942106348450436,
+      "dev_rare_ap": 0.48092553558166823,
+      "select": 0.9571830287695349,
+      "minutes": 1141.1902214924494
+    },
+    {
+      "epoch": 2,
+      "train_loss": 5640.091485314071,
+      "dev_macro_auroc_loc": 0.9105026581311216,
+      "dev_sp_auroc": 0.9972766133480419,
+      "dev_macro_ap_loc": 0.7072633493571551,
+      "dev_rare_ap": 0.5078915085804884,
+      "select": 0.9538896357395817,
+      "minutes": 1263.6004621068637
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3946.467216061428,
+      "dev_macro_auroc_loc": 0.9056665923368584,
+      "dev_sp_auroc": 0.9967012234869378,
+      "dev_macro_ap_loc": 0.7052189629574981,
+      "dev_rare_ap": 0.4952164883498933,
+      "select": 0.9511839079118981,
+      "minutes": 1399.9649237712224
+    }
+  ],
+  "dev_at_best": {
+    "macro_ap_loc": 0.6942106348450436,
+    "rare_ap": 0.48092553558166823,
+    "per_class_ap": {
+      "Nucleus": 0.8876967523842559,
+      "Cytoplasm": 0.8446802672915645,
+      "Extracellular": 0.8998256647089664,
+      "Mitochondrion": 0.7208263913325302,
+      "Cell membrane": 0.778504743876233,
+      "Endoplasmic reticulum": 0.5741999311397098,
+      "Plastid": 0.7935959909721717,
+      "Golgi apparatus": 0.4175494389584175,
+      "Lysosome/Vacuole": 0.35274659511785605,
+      "Peroxisome": 0.6724805726687311
+    },
+    "macro_f1_at_dev_thr": 0.6816761535473985
+  },
+  "selection": "best dev mean(macro AUROC locations, SP AUROC); thresholds on dev; test scored once",
+  "train_minutes": 1404.9100649833679,
+  "test": {
+    "n": 2336,
+    "per_class": {
+      "Nucleus": {
+        "auroc": 0.9209919649631009,
+        "avg_precision": 0.8734462015556113,
+        "f1_at_dev_threshold": 0.7619047619047619,
+        "threshold": 0.75,
+        "n_pos": 716
+      },
+      "Cytoplasm": {
+        "auroc": 0.9058935663477345,
+        "avg_precision": 0.8315307086368076,
+        "f1_at_dev_threshold": 0.786174575278266,
+        "threshold": 0.6,
+        "n_pos": 842
+      },
+      "Extracellular": {
+        "auroc": 0.9788707327750148,
+        "avg_precision": 0.9220560357723387,
+        "f1_at_dev_threshold": 0.8652482269503546,
+        "threshold": 0.75,
+        "n_pos": 351
+      },
+      "Mitochondrion": {
+        "auroc": 0.9279911855631504,
+        "avg_precision": 0.7501395613060797,
+        "f1_at_dev_threshold": 0.7403598971722365,
+        "threshold": 0.7999999999999999,
+        "n_pos": 221
+      },
+      "Cell membrane": {
+        "auroc": 0.936505036580606,
+        "avg_precision": 0.748064071737106,
+        "f1_at_dev_threshold": 0.7015177065767285,
+        "threshold": 0.75,
+        "n_pos": 295
+      },
+      "Endoplasmic reticulum": {
+        "auroc": 0.9322212181281094,
+        "avg_precision": 0.6879736673451816,
+        "f1_at_dev_threshold": 0.6738544474393531,
+        "threshold": 0.85,
+        "n_pos": 192
+      },
+      "Plastid": {
+        "auroc": 0.980049479827455,
+        "avg_precision": 0.847625561783355,
+        "f1_at_dev_threshold": 0.8092485549132948,
+        "threshold": 0.7,
+        "n_pos": 84
+      },
+      "Golgi apparatus": {
+        "auroc": 0.8946793168449502,
+        "avg_precision": 0.4026526697237738,
+        "f1_at_dev_threshold": 0.3924050632911392,
+        "threshold": 0.75,
+        "n_pos": 78
+      },
+      "Lysosome/Vacuole": {
+        "auroc": 0.9133952402135233,
+        "avg_precision": 0.34495031791013964,
+        "f1_at_dev_threshold": 0.31007751937984496,
+        "threshold": 0.7999999999999999,
+        "n_pos": 88
+      },
+      "Peroxisome": {
+        "auroc": 0.9730738188365307,
+        "avg_precision": 0.4340891441430851,
+        "f1_at_dev_threshold": 0.4727272727272727,
+        "threshold": 0.44999999999999996,
+        "n_pos": 35
+      }
+    },
+    "macro_auroc_loc": 0.9363671560080176,
+    "macro_f1_loc": 0.6513518025633253,
+    "signal_peptide": {
+      "auroc": 0.9949811476375634,
+      "mcc_at_dev_threshold": 0.9614041149155396,
+      "threshold": 0.35,
+      "n_pos": 450
+    }
+  },
+  "note": "Training was paused once for about 16 hours during epoch 1 (PC asleep from 2026-11-30 23:04 to 2026-12-01 15:27), then continued in the same process with no restart; the elapsed-time fields (minutes, train_minutes) include that pause, so compute time was about 7.0 hours."
+}

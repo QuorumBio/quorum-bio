@@ -40,6 +40,10 @@ def seed_section():
     if min(x, y) > hi: verdict = f"Both 650M runs are above every 150M run on location macro AUROC ({x:.3f} and {y:.3f}, against {lo:.3f} to {hi:.3f}), so the ranking gain is not just the luck of one seed. Two seeds is still a small sample."
     elif y <= hi: verdict = f"Seed {s1a['seed']} does not reproduce the location AUROC gain: {y:.3f}, inside or below the 150M range ({lo:.3f} to {hi:.3f}), against {x:.3f} for the released seed {A['seed']}. Part of the gain reported above may be the luck of one seed."
     else: verdict = f"Location macro AUROC: seed {A['seed']} {x:.3f}, seed {s1a['seed']} {y:.3f}; 150M seeds {lo:.3f} to {hi:.3f}."
+    nm_ = dict(lab); up = [k for k in ("macro_ap", "rare_ap") if min(a[k], b[k]) > max(s150[k])]
+    if up: verdict += " " + " and ".join(nm_[k] for k in up).replace(" and Mean AP, Golgi / Lysosome / Peroxisome", " and mean rare-class AP (Golgi, Lysosome/Vacuole, Peroxisome)").replace("Mean AP, Golgi / Lysosome / Peroxisome", "Mean rare-class AP (Golgi, Lysosome/Vacuole, Peroxisome)") + (" are" if len(up) > 1 else " is") + " also above the 150M range for both seeds, but the test-set intervals above include 0 for " + ("these" if len(up) > 1 else "it") + ", so we do not claim a gain there."
+    sp_side = [("above" if v > max(s150["sp_mcc"]) else "below" if v < min(s150["sp_mcc"]) else "inside") for v in (a["sp_mcc"], b["sp_mcc"])]
+    if sp_side[0] != sp_side[1]: verdict += f" Signal peptide MCC is {sp_side[0]} the 150M range for seed {A['seed']} and {sp_side[1]} it for seed {s1a['seed']}: no consistent difference."
     hb = max(S1["val_history"], key=lambda m: m["select"]); note = (" " + S1["note"]) if S1.get("note") else ""
     return f"""
 

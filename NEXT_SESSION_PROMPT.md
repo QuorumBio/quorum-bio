@@ -18,7 +18,7 @@ State at handoff (updated 2026-11-30; verify in COMPANY_STATE.md):
 - GPU etiquette: the PC is Mischa's gaming PC. Before any long GPU job, ask whether it is free, check nvidia-smi, and ask Mischa to pause Windows Update.
 
 Next best actions, in order:
-0. The 650M seed-1 run (pre-registered in COMPANY_STATE) was lost to a PC restart on 2026-11-24. Mid-epoch checkpointing is now in train_loc.py (--ckpt_minutes; run_loc650_s1.sh uses 30) but UNTESTED on GPU. When Mischa says the GPU is free: run loc/scripts/test_resume.py (~2 min), and if it passes, launch run_loc650_s1.sh detached with a keep-awake. Then add both seeds to the 650M card and report 3.6 (card edits need no approval; it's not a new release).
+0. DONE 2026-12-01: 650M seed 1 finished and is on the card and in report 3.6 (AUROC gain reproduced: 0.936 vs 0.935, 150M 0.926-0.927). Old note follows for history: The 650M seed-1 run (pre-registered in COMPANY_STATE) was lost to a PC restart on 2026-11-24. Mid-epoch checkpointing is now in train_loc.py (--ckpt_minutes; run_loc650_s1.sh uses 30) but UNTESTED on GPU. When Mischa says the GPU is free: run loc/scripts/test_resume.py (~2 min), and if it passes, launch run_loc650_s1.sh detached with a keep-awake. Then add both seeds to the 650M card and report 3.6 (card edits need no approval; it's not a new release).
 1. Log download/like counts (last: 2026-11-30, chem/disease NER 224, loc 150M 144, dataset 98; see COMPANY_STATE).
 2. Check v3 / v3-small / 650M downloads and search rank ('biomedical ner', 'gene ner', 'subcellular localization', 'esm2 localization').
 3. Ideas after v3: a v3 note in outreach drafts; SP cleavage site (low priority); consider a smaller/faster NER variant (e.g. distilled) only if there is demand.
