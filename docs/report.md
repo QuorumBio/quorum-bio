@@ -220,6 +220,14 @@ All steps run on one RTX 3060 (12 GB) under Windows with PyTorch 2.14 / CUDA 13.
 - Localization: `loc/scripts/`, including `prepare_uniprot.py`, `train_loc.py` and `build_dataset.py`.
 - Seed aggregation: `docs/seed_summary.py`.
 
+Released artifacts (Hugging Face; each card has its own BibTeX entry):
+- `quorumbio/biomedical-ner-chemical-disease`, DOI [10.57967/hf/12058](https://doi.org/10.57967/hf/12058)
+- `quorumbio/biomedical-ner-gene-chemical-disease-species`
+- `quorumbio/biomedical-ner-gene-chemical-disease-species-small`
+- `quorumbio/esm2-protein-subcellular-localization-signal-peptide`, DOI [10.57967/hf/12059](https://doi.org/10.57967/hf/12059)
+- `quorumbio/esm2-650m-protein-subcellular-localization-signal-peptide`
+- Dataset `quorumbio/swissprot-subcellular-localization-signal-peptide`
+
 MMseqs2 on Windows: the `easy-*` workflows segfaulted for us. Use `createdb`/`cluster`/`createtsv`/`search`/`convertalis` instead.
 
 ## AI use

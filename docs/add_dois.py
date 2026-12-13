@@ -50,3 +50,7 @@ cff = root / "CITATION.cff"; s = cff.read_text(encoding="utf-8").split("identifi
 for folder, repo, rt, key, extra, doi, sha in found:
     s += f'  - type: doi\n    value: "{doi}"\n    description: "{repo} on Hugging Face"\n'
 cff.write_text(s, encoding="utf-8", newline="\n"); print("CITATION.cff identifiers:", len(found))
+rep = root / "docs" / "report.md"; r = rep.read_text(encoding="utf-8")  # "Released artifacts" list in section 6
+for folder, repo, rt, key, extra, doi, sha in found:
+    r = re.sub(r"(\n- (?:Dataset )?`" + re.escape(repo) + r"`)(?:, DOI \[[^\]]*\]\([^)]*\))?(?=\r?\n)", lambda x: f"{x.group(1)}, DOI [{doi}](https://doi.org/{doi})", r)
+rep.write_text(r, encoding="utf-8", newline=""); print("report.md artifact list updated")
