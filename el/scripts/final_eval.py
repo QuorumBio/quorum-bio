@@ -44,7 +44,8 @@ def bootstrap(ments, correct, B=2000, seed=13):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--force", action="store_true")
-    a = ap.parse_args(); res_p = root / "el/results/test_final.json"
+    ap.add_argument("--tag", default="", help="suffix for output files, e.g. _s1 for the pre-registered seed runs")
+    a = ap.parse_args(); res_p = root / f"el/results/test_final{a.tag}.json"
     if res_p.exists() and not a.force: raise SystemExit(f"{res_p} exists: the test set was already used. Use --force only with a logged reason.")
     sel = json.loads((root / a.model / "selected.json").read_text())
     augment = sel["dev_aug"]["mean_acc1"] >= sel["dev_plain"]["mean_acc1"]
@@ -71,7 +72,7 @@ def main():
            "index": "MeSH 2027 + training-split mention strings" if augment else "MeSH 2027", "scores": scores, "paired_bootstrap_95ci": ci,
            "bar": bar, "rerun_forced": a.force, "date": time.strftime("%Y-%m-%d %H:%M")}
     res_p.write_text(json.dumps(out, indent=1))
-    with open(root / "el/results/test_predictions.jsonl", "w", encoding="utf-8") as f:
+    with open(root / f"el/results/test_predictions{a.tag}.jsonl", "w", encoding="utf-8") as f:
         for i, m in enumerate(ments):
             f.write(json.dumps({k: m[k] for k in ("corpus", "pmid", "start", "end", "text", "query", "type", "ids")} | {s: preds[s][i] for s in preds}, ensure_ascii=False) + "\n")
     print(json.dumps({s: scores[s]["mean_acc1"] for s in scores}), json.dumps(bar)); print("->", res_p)
