@@ -1,0 +1,130 @@
+{
+ "split": "dev",
+ "index_augmented": true,
+ "n_docs": 700,
+ "n_spans": 11678,
+ "ours": {
+  "bc5cdr/Chemical": {
+   "mention": {
+    "P": 0.7397,
+    "R": 0.7567,
+    "F1": 0.7481
+   },
+   "doc_concept": {
+    "P": 0.6792,
+    "R": 0.8882,
+    "F1": 0.7697
+   }
+  },
+  "bc5cdr/Disease": {
+   "mention": {
+    "P": 0.7194,
+    "R": 0.7264,
+    "F1": 0.7229
+   },
+   "doc_concept": {
+    "P": 0.6988,
+    "R": 0.818,
+    "F1": 0.7537
+   }
+  },
+  "ncbi_disease/Disease": {
+   "mention": {
+    "P": 0.7483,
+    "R": 0.8119,
+    "F1": 0.7788
+   },
+   "doc_concept": {
+    "P": 0.7492,
+    "R": 0.8716,
+    "F1": 0.8058
+   }
+  },
+  "biored/Chemical": {
+   "mention": {
+    "P": 0.4227,
+    "R": 0.6567,
+    "F1": 0.5143
+   },
+   "doc_concept": {
+    "P": 0.4553,
+    "R": 0.8182,
+    "F1": 0.585
+   }
+  },
+  "biored/Disease": {
+   "mention": {
+    "P": 0.5955,
+    "R": 0.7004,
+    "F1": 0.6437
+   },
+   "doc_concept": {
+    "P": 0.5619,
+    "R": 0.8134,
+    "F1": 0.6646
+   }
+  }
+ },
+ "sapbert": {
+  "bc5cdr/Chemical": {
+   "mention": {
+    "P": 0.741,
+    "R": 0.7581,
+    "F1": 0.7494
+   },
+   "doc_concept": {
+    "P": 0.6786,
+    "R": 0.8861,
+    "F1": 0.7686
+   }
+  },
+  "bc5cdr/Disease": {
+   "mention": {
+    "P": 0.7121,
+    "R": 0.7189,
+    "F1": 0.7155
+   },
+   "doc_concept": {
+    "P": 0.6923,
+    "R": 0.8151,
+    "F1": 0.7487
+   }
+  },
+  "ncbi_disease/Disease": {
+   "mention": {
+    "P": 0.7455,
+    "R": 0.809,
+    "F1": 0.7759
+   },
+   "doc_concept": {
+    "P": 0.7375,
+    "R": 0.8638,
+    "F1": 0.7957
+   }
+  },
+  "biored/Chemical": {
+   "mention": {
+    "P": 0.424,
+    "R": 0.6588,
+    "F1": 0.516
+   },
+   "doc_concept": {
+    "P": 0.4553,
+    "R": 0.8182,
+    "F1": 0.585
+   }
+  },
+  "biored/Disease": {
+   "mention": {
+    "P": 0.5966,
+    "R": 0.7016,
+    "F1": 0.6449
+   },
+   "doc_concept": {
+    "P": 0.5636,
+    "R": 0.8097,
+    "F1": 0.6646
+   }
+  }
+ }
+}

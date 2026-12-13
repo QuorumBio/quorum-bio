@@ -1,0 +1,61 @@
+{
+ "split": "dev",
+ "abbr_expansion": true,
+ "mesh": "2027",
+ "string_match": {
+  "bc5cdr/Chemical": {
+   "n": 5080,
+   "acc1": 0.9031,
+   "acc5": 0.9031
+  },
+  "bc5cdr/Disease": {
+   "n": 4049,
+   "acc1": 0.6335,
+   "acc5": 0.6335
+  },
+  "ncbi_disease/Disease": {
+   "n": 670,
+   "acc1": 0.6478,
+   "acc5": 0.6478
+  },
+  "biored/Chemical": {
+   "n": 462,
+   "acc1": 0.7879,
+   "acc5": 0.7879
+  },
+  "biored/Disease": {
+   "n": 792,
+   "acc1": 0.6187,
+   "acc5": 0.6187
+  },
+  "mean_acc1": 0.7182
+ },
+ "sapbert": {
+  "bc5cdr/Chemical": {
+   "n": 5080,
+   "acc1": 0.9598,
+   "acc5": 0.975
+  },
+  "bc5cdr/Disease": {
+   "n": 4049,
+   "acc1": 0.7995,
+   "acc5": 0.9084
+  },
+  "ncbi_disease/Disease": {
+   "n": 670,
+   "acc1": 0.8284,
+   "acc5": 0.9239
+  },
+  "biored/Chemical": {
+   "n": 462,
+   "acc1": 0.9026,
+   "acc5": 0.9242
+  },
+  "biored/Disease": {
+   "n": 792,
+   "acc1": 0.8283,
+   "acc5": 0.9192
+  },
+  "mean_acc1": 0.8637
+ }
+}
