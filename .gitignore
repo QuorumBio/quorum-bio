@@ -19,3 +19,6 @@ brand/_*
 ner/data3/
 ner/release3/
 ner/release3s/
+el/data/
+el/models/
+el/release/
